@@ -145,7 +145,7 @@ export default function ProgressiveEnquiryModal({ isOpen, mode, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 backdrop-blur-xl px-5 py-8 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 px-5 py-8 overflow-y-auto"
         >
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.98 }}

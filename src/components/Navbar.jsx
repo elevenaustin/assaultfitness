@@ -49,16 +49,15 @@ export default function Navbar({ onOpenEnquiry }) {
   return (
     <header className="fixed top-0 inset-x-0 z-40 pointer-events-none">
       <div
-        className={`transition-all duration-500 ${
-          scrolled
-            ? 'px-4 sm:px-8 pt-3.5'
-            : 'bg-gradient-to-b from-black/80 via-black/30 to-transparent px-6 sm:px-10 pt-2'
-        }`}
+        className={`transition-all duration-500 ${scrolled
+          ? 'px-4 sm:px-8 pt-3.5'
+          : 'bg-gradient-to-b from-black/80 via-black/30 to-transparent px-6 sm:px-10 pt-2'
+          }`}
       >
         <div
           className={`pointer-events-auto mx-auto flex items-center justify-between transition-all duration-500 ${
             scrolled
-              ? 'max-w-6xl h-15 rounded-full bg-black/75 backdrop-blur-xl border border-white/15 px-5 sm:px-6 shadow-[0_12px_40px_rgba(0,0,0,0.65)]'
+              ? 'max-w-6xl h-15 rounded-full bg-black/90 border border-white/15 px-5 sm:px-6 shadow-[0_12px_40px_rgba(0,0,0,0.65)]'
               : 'max-w-7xl h-18 border border-transparent'
           }`}
         >
