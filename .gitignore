@@ -4,6 +4,9 @@ node_modules/
 # Build output
 dist/
 
+# Runtime enquiry data (contains visitor contact details)
+server/data/
+
 # Logs
 *.log
 npm-debug.log*

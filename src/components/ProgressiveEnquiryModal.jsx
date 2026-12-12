@@ -16,6 +16,7 @@ export default function ProgressiveEnquiryModal({ isOpen, mode, onClose }) {
   const [timeWindow, setTimeWindow] = useState(TIME_WINDOWS[0])
   const [notes, setNotes] = useState('')
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [submittedRecord, setSubmittedRecord] = useState(null)
 
   const nameInputRef = useRef(null)
@@ -83,21 +84,55 @@ export default function ProgressiveEnquiryModal({ isOpen, mode, onClose }) {
     setStep((prev) => Math.max(1, prev - 1))
   }
 
-  const handleFinalSubmit = (e) => {
+  const handleFinalSubmit = async (e) => {
     e.preventDefault()
+    if (submitting) return
 
-    const record = {
-      id: `AF-${Date.now().toString().slice(-5)}`,
-      type:
-        mode === 'plans'
-          ? 'Unlock Membership Plan Details'
-          : 'General Enquiry',
+    setSubmitting(true)
+    setError('')
+
+    const payload = {
+      mode,
       fullName: fullName.trim(),
       phone: phone.trim(),
       goal,
       timeWindow,
       notes: notes.trim(),
-      createdAt: new Date().toISOString(),
+    }
+
+    let record = null
+
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) {
+        const data = await res.json()
+        record = data?.enquiry || null
+      } else if (res.status === 400) {
+        const data = await res.json().catch(() => ({}))
+        setError(data?.error || 'Please verify your details.')
+        setSubmitting(false)
+        return
+      }
+    } catch {
+      // Static-only host fallback: continue cleanly with local storage record.
+    }
+
+    if (!record) {
+      record = {
+        id: `AF-${Date.now().toString().slice(-5)}`,
+        mode,
+        type:
+          mode === 'plans'
+            ? 'Unlock Membership Plan Details'
+            : 'General Enquiry',
+        ...payload,
+        status: 'new',
+        createdAt: new Date().toISOString(),
+      }
     }
 
     try {
@@ -107,6 +142,7 @@ export default function ProgressiveEnquiryModal({ isOpen, mode, onClose }) {
       // Ignore storage failures in private browsing.
     }
 
+    setSubmitting(false)
     setSubmittedRecord(record)
   }
 
@@ -411,11 +447,14 @@ export default function ProgressiveEnquiryModal({ isOpen, mode, onClose }) {
                     ) : (
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-black transition-transform hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                        disabled={submitting}
+                        className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-black transition-transform hover:scale-[1.03] active:scale-[0.98] disabled:opacity-60 cursor-pointer"
                       >
-                        {mode === 'plans'
-                          ? 'Unlock Membership Plan Details'
-                          : 'Send Enquiry'}
+                        {submitting
+                          ? 'Saving...'
+                          : mode === 'plans'
+                            ? 'Unlock Membership Plan Details'
+                            : 'Send Enquiry'}
                         <ArrowUpRight className="h-4 w-4" />
                       </button>
                     )}
