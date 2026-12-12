@@ -1,0 +1,34 @@
+import { useState } from 'react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import SpaceShowcase from './components/SpaceShowcase'
+import MembershipEnquirySection from './components/MembershipEnquirySection'
+import LocationFooter from './components/LocationFooter'
+import ProgressiveEnquiryModal from './components/ProgressiveEnquiryModal'
+
+export default function App() {
+  const [modalOpen, setModalOpen] = useState(false)
+  const [enquiryMode, setEnquiryMode] = useState('plans')
+
+  const handleOpenEnquiry = (mode = 'plans') => {
+    setEnquiryMode(mode)
+    setModalOpen(true)
+  }
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      <Navbar onOpenEnquiry={handleOpenEnquiry} />
+      <main>
+        <Hero onOpenEnquiry={handleOpenEnquiry} />
+        <SpaceShowcase />
+        <MembershipEnquirySection onOpenEnquiry={handleOpenEnquiry} />
+      </main>
+      <LocationFooter />
+      <ProgressiveEnquiryModal
+        isOpen={modalOpen}
+        mode={enquiryMode}
+        onClose={() => setModalOpen(false)}
+      />
+    </div>
+  )
+}
