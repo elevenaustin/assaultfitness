@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { GYM_INFO } from '../data/gymData'
-import { AFLogoMark } from './Navbar'
+import { AFLogoMark, BrandWordmark } from './Navbar'
 
 export default function LocationFooter() {
   return (
@@ -10,10 +10,8 @@ export default function LocationFooter() {
           <div className="flex items-center gap-4">
             <AFLogoMark className="h-12 w-12" />
             <div>
-              <div className="font-display text-lg font-bold uppercase tracking-[0.14em] text-white">
-                {GYM_INFO.name}
-              </div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45 mt-1">
+              <BrandWordmark size="lg" />
+              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45 mt-1.5">
                 {GYM_INFO.motto}
               </div>
             </div>
